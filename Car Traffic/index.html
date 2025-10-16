@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Signal Game</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: linear-gradient(to bottom, #e6f2ff, #e6f2ff);
+      font-family: "Poppins", sans-serif;
+    }
+
+    .game-container {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      overflow: hidden;
+      background: #333;
+      border-top: 10px solid #555;
+      border-bottom: 10px solid #555;
+      margin-top: 80px;
+    }
+
+    .road-lines {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 10px;
+      background: repeating-linear-gradient(to right,
+          white 0px,
+          white 40px,
+          transparent 40px,
+          transparent 80px);
+      transform: translateY(-50%);
+    }
+
+    .car {
+      position: absolute;
+      bottom: 30px;
+      left: 50px;
+      width: 100px;
+      height: 200px;
+      transition: left 0.1s;
+    }
+
+
+    .signal {
+      position: absolute;
+      right: 200px;
+      bottom: 220px;
+      width: 60px;
+      height: 160px;
+      background: #222;
+      border-radius: 10px;
+      padding-top: 2px;
+    }
+
+    .light {
+      width: 40px;
+      height: 40px;
+      margin: 10px auto;
+      border-radius: 50%;
+      background: #444;
+    }
+
+    #red.active {
+      background: red;
+      box-shadow: 0 0 20px red;
+    }
+
+    #yellow.active {
+      background: yellow;
+      box-shadow: 0 0 20px yellow;
+    }
+
+    #green.active {
+      background: limegreen;
+      box-shadow: 0 0 20px limegreen;
+    }
+
+    .alert {
+      position: absolute;
+      top: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgb(8, 8, 8);
+      padding: 15px 30px;
+      border-radius: 12px;
+      border: 1px solid black;
+      font-size: 20px;
+      font-weight: bold;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="alert" id="alertBox"> Chalan Alert! Red Light Crossed</div>
+  <div class="game-container" id="road">
+    <div class="road-lines"></div>
+    <div class="car" id="car">
+      <img src="download.png" alt="">
+    </div>
+
+    <div class="signal" id="signal">
+      <div class="light" id="red"></div>
+      <div class="light" id="yellow"></div>
+      <div class="light" id="green"></div>
+    </div>
+  </div>
+  <script>
+    var car = document.getElementById("car");
+    var alertBox = document.getElementById("alertBox");
+    var redLight = document.getElementById("red");
+    var yellowLight = document.getElementById("yellow");
+    var greenLight = document.getElementById("green");
+
+    var carPosition = 50;
+    var lightState = "red";
+    var signalX = window.innerWidth - 300;
+
+    function changeLights() {
+      redLight.classList.remove("active");
+      yellowLight.classList.remove("active");
+      greenLight.classList.remove("active");
+
+      if (lightState === "red") {
+        yellowLight.classList.add("active");
+        lightState = "yellow";
+        setTimeout(changeLights, 5000);
+      } else if (lightState === "yellow") {
+        greenLight.classList.add("active");
+        lightState = "green";
+        setTimeout(changeLights, 15000);
+      } else {
+        redLight.classList.add("active");
+        lightState = "red";
+        setTimeout(changeLights, 15000);
+      }
+    }
+
+    redLight.classList.add("active");
+    setTimeout(changeLights, 15000);
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") {
+        carPosition += 10;
+        car.style.left = carPosition + "px";
+
+        if (carPosition + 100 >= signalX && lightState === "red") {
+          showAlert();
+        }
+      }
+    });
+
+    function showAlert() {
+      alertBox.style.display = "block";
+      setTimeout(() => {
+        alertBox.style.display = "none";
+      }, 3000);
+    }
+  </script>
+
+</body>
+
+</html>
